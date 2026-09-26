@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rebind"
+version = "0.2.0"
+description = "Python client for the Rebind remote access WebSocket protocol"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "US Input Company", email = "inquiries@usinput.com" }]
+keywords = ["rebind", "websocket", "remote-control", "hid", "automation", "input"]
+requires-python = ">=3.9"
+dependencies = [
+    "websocket-client>=1.6",
+    "websockets>=12",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+Homepage = "https://rebind.gg"
+Repository = "https://github.com/usinput/rebind-client-py"
+Documentation = "https://docs.rebind.gg"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rebind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
